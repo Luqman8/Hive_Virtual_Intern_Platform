@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Register | Kumasi Hive Internship Portal</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='register.css') }}">
+</head>
+<body>
+  <div class="register-container">
+    <h2>Registration</h2>
+
+    <form method="POST" action="{{ url_for('register') }}">
+      <div class="input-group">
+        <label for="name">Full Name</label>
+        <input type="text" id="name" name="name" required>
+      </div>
+
+      <div class="input-group">
+        <label for="email">Email Address</label>
+        <input type="email" id="email" name="email" required>
+      </div>
+
+      <div class="input-group">
+        <label for="password">Password</label>
+        <input type="password" id="password" name="password" required>
+      </div>
+
+      <div class="input-group">
+        <label for="track">Track (Role)</label>
+        <label for="role">Role</label>
+        <select name="role" id="role" required>
+          <option value="">-- Select Role --</option>
+          <option value="Intern">Intern</option>
+          <option value="Supervisor">Supervisor</option>
+        </select>
+
+      </div>
+
+      <div class="input-group">
+        <label for="skills">Skills / Specialization</label>
+        <textarea id="skills" name="skills" rows="3" placeholder="List your relevant skills..."></textarea>
+      </div>
+
+      <button type="submit">Register</button>
+    </form>
+
+    <p class="login-link">Already have an account? <a href="{{ url_for('login') }}">Login here</a></p>
+  </div>
+</body>
+</html>

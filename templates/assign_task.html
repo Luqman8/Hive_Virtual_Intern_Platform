@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Assign Task</title>
+</head>
+<body>
+    <h2>Assign Task to {{ email }}</h2>
+
+    <form method="POST" action="{{ url_for('assign_task', email=email) }}">
+        <label>Task Title:</label><br>
+        <input type="text" name="task_title" required><br><br>
+
+        <label>Task Description:</label><br>
+        <textarea name="task_desc" rows="5" cols="40" required></textarea><br><br>
+
+        <button type="submit">Assign Task</button>
+    </form>
+
+    <br>
+    <a href="{{ url_for('supervisor_dashboard') }}">← Back to Dashboard</a>
+</body>
+</html>

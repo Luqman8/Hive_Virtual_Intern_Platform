@@ -1,0 +1,135 @@
+/* ====== KUMASI HIVE THEME ====== */
+/* Colors */
+:root {
+  --orange: #f79520;
+  --gray: #949699;
+  --dark-gray: #1f2020;
+  --blackish: #100f0f;
+  --white: #ffffff;
+}
+
+/* Base Styling */
+body {
+  font-family: 'Montserrat', 'Century Gothic', sans-serif;
+  background-color: var(--white);
+  color: var(--blackish);
+  margin: 0;
+  padding: 0;
+  line-height: 1.6;
+}
+
+/* Container */
+.container {
+  width: 80%;
+  max-width: 900px;
+  margin: 40px auto;
+  background-color: var(--white);
+  border: 1px solid var(--gray);
+  border-radius: 10px;
+  padding: 30px;
+  box-shadow: 0 4px 10px rgba(31, 32, 32, 0.1);
+}
+
+/* Header */
+h2 {
+  color: var(--orange);
+  font-weight: 700;
+  text-align: center;
+  margin-bottom: 20px;
+}
+
+p {
+  color: var(--dark-gray);
+  font-size: 15px;
+  margin: 5px 0;
+}
+
+h3 {
+  color: var(--blackish);
+  border-bottom: 2px solid var(--orange);
+  padding-bottom: 5px;
+  margin-top: 30px;
+}
+
+/* Task Section */
+ul {
+  list-style-type: none;
+  padding-left: 0;
+}
+
+ul li {
+  background: #f9f9f9;
+  border: 1px solid #eee;
+  padding: 10px;
+  border-radius: 6px;
+  margin: 8px 0;
+}
+
+/* Form Styling */
+form {
+  margin-top: 20px;
+}
+
+label {
+  display: block;
+  margin-top: 10px;
+  font-weight: 600;
+  color: var(--blackish);
+}
+
+input[type="number"],
+textarea {
+  width: 100%;
+  border: 1px solid var(--gray);
+  border-radius: 6px;
+  padding: 10px;
+  margin-top: 5px;
+  font-family: inherit;
+  font-size: 15px;
+  transition: all 0.3s ease;
+}
+
+input[type="number"]:focus,
+textarea:focus {
+  outline: none;
+  border-color: var(--orange);
+  box-shadow: 0 0 6px rgba(247, 149, 32, 0.3);
+}
+
+/* Button */
+button {
+  background-color: var(--orange);
+  color: var(--white);
+  border: none;
+  border-radius: 8px;
+  padding: 10px 20px;
+  margin-top: 15px;
+  font-size: 16px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+button:hover {
+  background-color: #d37f18;
+  transform: translateY(-2px);
+}
+
+/* Back Link */
+a {
+  text-decoration: none;
+  color: var(--orange);
+  font-weight: 600;
+}
+
+a:hover {
+  text-decoration: underline;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .container {
+    width: 90%;
+    padding: 20px;
+  }
+}

@@ -1,0 +1,408 @@
+/* -------------------------
+   GLOBAL STYLES
+-------------------------- */
+body {
+  font-family: "Poppins", sans-serif;
+  background-color: #fff;
+  color: #333;
+  margin: 0;
+  padding: 0;
+}
+
+/* ===============================
+   NAVBAR STYLING
+================================= */
+.hive-header {
+  width: 100%;
+  background-color: #fff;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+}
+
+.hive-navbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 14px 60px;
+  background-color: #ffffff;
+  border-top: 4px solid #f4b400; /* Hive gold accent */
+}
+
+/* ----- Left Section ----- */
+.hive-logo-container {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.hive-logo {
+  width: 45px;
+  height: 45px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 2px solid #f4b400;
+}
+
+.hive-site-name {
+  font-size: 1.6rem;
+  font-weight: 600;
+  color: #333;
+  font-family: "Poppins", sans-serif;
+  letter-spacing: 0.5px;
+}
+
+/* ----- Right Section ----- */
+.hive-nav-right {
+  display: flex;
+  align-items: center;
+  gap: 30px;
+}
+
+.hive-welcome {
+  font-size: 1rem;
+  color: #333;
+  font-weight: 500;
+  font-family: "Poppins", sans-serif;
+}
+
+/* ----- Nav Links ----- */
+.hive-links {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+.nav-item {
+  text-decoration: none;
+  font-weight: 500;
+  color: #333;
+  background-color: #f4b400;
+  padding: 8px 16px;
+  border-radius: 6px;
+  transition: all 0.3s ease;
+  font-family: "Poppins", sans-serif;
+}
+
+.nav-item:hover {
+  background-color: #e0a900;
+  color: #fff;
+}
+
+.nav-item.logout {
+  background-color: #555;
+  color: #fff;
+}
+
+.nav-item.logout:hover {
+  background-color: #333;
+}
+
+/* Active link effect */
+.nav-item.active {
+  background-color: #333;
+  color: #fff;
+}
+
+/* Responsive design */
+@media (max-width: 768px) {
+  .hive-navbar {
+    flex-direction: column;
+    padding: 10px 20px;
+    gap: 10px;
+  }
+
+  .hive-nav-right {
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .hive-links {
+    gap: 10px;
+  }
+}
+
+
+/* -------------------------
+   INTERN TABLE
+-------------------------- */
+main {
+  padding: 40px 50px;
+}
+
+.interns-list h3 {
+  color: #333;
+  margin-bottom: 15px;
+  font-weight: 600;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 20px;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+}
+
+table, th, td {
+  border: 1px solid #ccc;
+}
+
+th, td {
+  padding: 12px;
+  text-align: left;
+}
+
+th {
+  background-color: #f4f4f4;
+}
+
+tr:nth-child(even) {
+  background-color: #fafafa;
+}
+
+/* -------------------------
+   ASSIGN BUTTON
+-------------------------- */
+.assign-btn {
+  background-color: #f79520;
+  color: white;
+  border: none;
+  padding: 8px 15px;
+  border-radius: 5px;
+  cursor: pointer;
+  font-size: 14px;
+  transition: background 0.3s ease;
+}
+
+.assign-btn:hover {
+  background-color: #d87f14;
+}
+
+/* ---------- ASSIGN TASK POPUP ---------- */
+.assign-popup-container {
+  position: fixed;
+  top: 0; left: 0;
+  width: 100%; height: 100%;
+  background: rgba(0, 0, 0, 0.55);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 2000;
+  animation: fadeIn 0.3s ease;
+}
+
+/* Popup card */
+.assign-popup-card {
+  background: #fff;
+  border-radius: 12px;
+  width: 95%;
+  max-width: 450px;
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.25);
+  padding: 30px 25px;
+  position: relative;
+  font-family: "Poppins", sans-serif;
+  border-top: 5px solid #f4b400; /* Hive yellow accent */
+}
+
+/* Title */
+.assign-title {
+  text-align: center;
+  font-size: 1.4rem;
+  color: #333;
+  font-weight: 600;
+  margin-bottom: 25px;
+}
+
+/* Labels and inputs */
+.assign-popup-form label {
+  display: block;
+  margin-bottom: 6px;
+  color: #555;
+  font-weight: 500;
+}
+
+.assign-popup-form input,
+.assign-popup-form textarea {
+  width: 100%;
+  padding: 10px 12px;
+  margin-bottom: 18px;
+  border-radius: 8px;
+  border: 1px solid #ccc;
+  transition: all 0.3s ease;
+  font-size: 15px;
+}
+
+.assign-popup-form input:focus,
+.assign-popup-form textarea:focus {
+  outline: none;
+  border-color: #f4b400; /* Hive gold */
+  box-shadow: 0 0 5px rgba(244, 180, 0, 0.4);
+}
+
+/* Buttons */
+.btn-group {
+  display: flex;
+  gap: 10px;
+}
+
+.btn {
+  flex: 1;
+  padding: 10px 0;
+  border: none;
+  border-radius: 8px;
+  font-weight: 500;
+  font-size: 15px;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.btn-primary {
+  background-color: #f4b400;
+  color: white;
+}
+
+.btn-primary:hover {
+  background-color: #e0a900;
+}
+
+.btn-secondary {
+  background-color: #555;
+  color: white;
+}
+
+.btn-secondary:hover {
+  background-color: #333;
+}
+
+/* Animation */
+@keyframes fadeIn {
+  from { opacity: 0; transform: scale(0.97); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+/* -------------------------
+   FOOTER
+-------------------------- */
+footer {
+  background-color: #1f2020;
+  color: #949494;
+  padding: 40px 0 10px;
+  border-top: 3px solid orange;
+  font-family: "Poppins", sans-serif;
+}
+
+.footer-container {
+  display: flex;
+  justify-content: space-around;
+  flex-wrap: wrap;
+  max-width: 1000px;
+  margin: auto;
+  text-align: left;
+  gap: 40px;
+}
+
+.footer-contact h3,
+.footer-socials h3 {
+  color: #f79520;
+  margin-bottom: 10px;
+}
+
+.footer-contact p {
+  margin: 6px 0;
+  font-size: 14px;
+  color: white;
+}
+
+.social-icons a {
+  display: inline-block;
+  color: white;
+  margin: 5px 10px 0 0;
+  font-size: 18px;
+  transition: all 0.3s ease;
+}
+
+.social-icons a:hover {
+  color: orange;
+  transform: translateY(-3px);
+}
+
+.footer-bottom {
+  text-align: center;
+  margin-top: 20px;
+  border-top: 1px solid #ddd;
+  padding-top: 10px;
+  font-size: 13px;
+}
+
+.footer-bottom span {
+  color: orange;
+  font-weight: bold;
+}
+
+/* -------------------------
+   RESPONSIVENESS
+-------------------------- */
+@media (max-width: 768px) {
+  .footer-container {
+    flex-direction: column;
+    text-align: center;
+  }
+  main {
+    padding: 20px;
+  }
+  th, td {
+    font-size: 13px;
+  }
+}
+.assign-container {
+  width: 400px;
+  margin: 60px auto;
+  padding: 20px;
+  border-radius: 10px;
+  background: #fff;
+  box-shadow: 0 0 10px rgba(0,0,0,0.1);
+}
+
+.assign-container h2 {
+  text-align: center;
+  margin-bottom: 20px;
+}
+
+.assign-container form {
+  display: flex;
+  flex-direction: column;
+}
+
+.assign-container input,
+.assign-container textarea {
+  margin-bottom: 15px;
+  padding: 10px;
+  border: 1px solid #ccc;
+  border-radius: 5px;
+}
+
+.btn {
+  background-color: orange;
+  color: white;
+  border: none;
+  padding: 10px;
+  border-radius: 5px;
+  cursor: pointer;
+  text-align: center;
+}
+
+.cancel-btn {
+  background-color: #888;
+  text-decoration: none;
+  display: inline-block;
+  margin-top: 10px;
+}
+
+/* -------------------------
+   ANIMATION
+-------------------------- */
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}

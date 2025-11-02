@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Hive Virtual Internship Platform</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <!-- Navigation Bar -->
+  <nav class="navbar">
+    <div class="logo-container">  
+    <img src="static/images/Hive Logo.jpeg" alt="Hive Logo" class="logo">
+    <h1 class="site-name">HiveLearn</h1>
+    </div>
+
+    <ul class="nav-links">
+  <li><a href="{{ url_for('index') }}">Home</a></li>
+  <li><a href="{{ url_for('register') }}">Register</a></li>
+  <li><a href="#">About</a></li>
+  <li><a href="#">Contact</a></li>
+  <li>
+    <a href="{{ url_for('login') }}" class="login-btn">
+      <i class="fa-solid fa-right-to-bracket"></i> Login
+    </a>
+  </li>
+</ul>
+
+  </nav>
+
+  <!-- Hero Section -->
+  <section class="hero">
+    <div class="hero-text">
+      <h1>Empowering Hive Interns to Learn, Work, and Grow — Anywhere </h1>
+      <p>Access tutorials, complete tasks, and engage with your supervisor all in one place.</p>
+      <a href="{{ url_for('register') }}" class="btn hero-btn">Get Started</a>
+    </div>
+  </section>
+
+  <!-- How It Works Section -->
+  <section class="how-it-works">
+    <h2>How It Works</h2>
+    <div class="steps">
+      <div class="step">
+        <h3>1️⃣ Register</h3>
+        <p>Create your intern profile with your track and skills.</p>
+      </div>
+      <div class="step">
+        <h3>2️⃣ Learn</h3>
+        <p>Access tutorials and resources uploaded by your supervisor.</p>
+      </div>
+      <div class="step">
+        <h3>3️⃣ Submit Tasks</h3>
+        <p>Upload your weekly work for review and get feedback online.</p>
+      </div>
+      <div class="step">
+        <h3>4️⃣ Meet</h3>
+        <p>Join weekly review meetings every Friday at the Hive Hub.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+  <div class="footer-container">
+    <div class="footer-contact">
+      <h3>Contact Us</h3>
+      <p><strong>Email:</strong> info@kumasihive.com</p>
+      <p><strong>Phone:</strong> +233 (0) 322 496 788 | +233 (0) 249 569 580</p>
+      <p><strong>Address:</strong> Kentinkrono Nsenie, Kumasi, Ghana AK-684-0026</p>
+    </div>
+
+    <div class="footer-socials">
+      <h3>Follow Us</h3>
+      <div class="social-icons">
+        <a href="#"><i class="fab fa-facebook-f"></i></a>
+        <a href="#"><i class="fab fa-twitter"></i></a>
+        <a href="#"><i class="fab fa-linkedin-in"></i></a>
+        <a href="#"><i class="fab fa-instagram"></i></a>
+      </div>
+    </div>
+  </div>
+
+  <div class="footer-bottom">
+    <p>© 2025 Kumasi Hive | Designed by <span>Luqman Ali</span></p>
+  </div>
+</footer>
+
+</body>
+</html>

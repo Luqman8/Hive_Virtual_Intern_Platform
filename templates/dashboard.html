@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Intern Dashboard | HiveLearn</title>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <link rel="stylesheet" href="{{ url_for('static', filename='dashboard.css') }}">
+  <style>
+    body {
+      font-family: 'Montserrat', sans-serif;
+      background-color: #f4f5f7;
+      margin: 0;
+      padding: 0;
+    }
+
+    /* Navbar */
+    .navbar {
+      background-color: #212121;
+      color: white;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 15px 40px;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+    }
+
+    .logo-container {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .logo {
+      width: 45px;
+      height: 45px;
+      border-radius: 50%;
+    }
+
+    .brand {
+      font-size: 1.4rem;
+      font-weight: 700;
+      color: #f79520;
+      letter-spacing: 1px;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 15px;
+    }
+
+    .welcome {
+      font-size: 0.95rem;
+      color: #f8f8f8;
+    }
+
+    .logout-btn {
+      background-color: #f79520;
+      color: #000;
+      text-decoration: none;
+      padding: 8px 16px;
+      border-radius: 25px;
+      font-weight: 600;
+      transition: 0.3s;
+    }
+
+    .logout-btn:hover {
+      background-color: #ffde59;
+    }
+
+    /* Intro */
+    .intro-card {
+      background-color: white;
+      margin: 40px auto;
+      width: 85%;
+      max-width: 900px;
+      padding: 30px;
+      border-radius: 15px;
+      box-shadow: 0 3px 10px rgba(0, 0, 0, 0.1);
+      text-align: center;
+    }
+
+    .intro-card h2 {
+      color: #212121;
+      font-weight: 700;
+    }
+
+    .intro-card p {
+      color: #555;
+      line-height: 1.6;
+    }
+
+    /* Assigned Tasks */
+    .assigned-tasks {
+      width: 85%;
+      max-width: 1000px;
+      margin: 0 auto 50px;
+    }
+
+    .assigned-tasks h3 {
+      color: #212121;
+      font-weight: 700;
+      margin-bottom: 20px;
+    }
+
+    .task-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 20px;
+    }
+
+    .task-card {
+      background-color: white;
+      border-left: 6px solid #f79520;
+      padding: 20px;
+      border-radius: 12px;
+      box-shadow: 0 3px 8px rgba(0, 0, 0, 0.08);
+      transition: 0.3s;
+    }
+
+    .task-card:hover {
+      transform: translateY(-5px);
+    }
+
+    .task-card h4 {
+      color: #212121;
+      margin-bottom: 10px;
+      font-weight: 600;
+    }
+
+    .task-card p {
+      color: #555;
+      margin-bottom: 15px;
+    }
+
+    .btn-submit {
+      background-color: #f79520;
+      color: #000;
+      text-decoration: none;
+      padding: 8px 14px;
+      border-radius: 20px;
+      font-weight: 600;
+      transition: 0.3s;
+    }
+
+    .btn-submit:hover {
+      background-color: #ffde59;
+    }
+
+    .no-tasks {
+      color: #777;
+      font-style: italic;
+      text-align: center;
+    }
+
+    /* Feedback Section */
+    .feedback-section {
+      width: 85%;
+      max-width: 1000px;
+      margin: 0 auto 60px;
+      background-color: white;
+      border-radius: 15px;
+      padding: 30px;
+      box-shadow: 0 3px 8px rgba(0, 0, 0, 0.1);
+    }
+
+    .feedback-section h3 {
+      color: #212121;
+      margin-bottom: 20px;
+      border-left: 5px solid #f79520;
+      padding-left: 10px;
+      font-weight: 700;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 15px;
+    }
+
+    th,
+    td {
+      padding: 12px 15px;
+      text-align: left;
+      border-bottom: 1px solid #ddd;
+    }
+
+    th {
+      background-color: #f79520;
+      color: #000;
+      font-weight: 700;
+    }
+
+    tr:hover {
+      background-color: #f9f9f9;
+    }
+
+    .no-feedback {
+      color: #777;
+      font-style: italic;
+      text-align: center;
+      padding: 10px 0;
+    }
+
+    /* Footer */
+    footer {
+      background-color: #212121;
+      color: white;
+      padding: 40px 0 20px;
+      margin-top: 50px;
+    }
+
+    .footer-container {
+      display: flex;
+      justify-content: space-around;
+      flex-wrap: wrap;
+      text-align: left;
+      padding: 0 40px;
+    }
+
+    .footer-container h3 {
+      color: #f79520;
+      margin-bottom: 10px;
+    }
+
+    .footer-socials .social-icons a {
+      color: white;
+      margin-right: 10px;
+      font-size: 20px;
+      transition: 0.3s;
+    }
+
+    .footer-socials .social-icons a:hover {
+      color: #f79520;
+    }
+
+    .footer-bottom {
+      text-align: center;
+      margin-top: 20px;
+      font-size: 0.9rem;
+      color: #bbb;
+    }
+
+    .footer-bottom span {
+      color: #f79520;
+    }
+  </style>
+</head>
+
+<body>
+  <!-- Header -->
+  <header class="navbar">
+    <div class="logo-container">
+      <img src="{{ url_for('static', filename='images/Hive Logo.jpeg') }}" alt="Hive Logo" class="logo">
+      <h1 class="brand">HiveLearn</h1>
+    </div>
+    <div class="nav-links">
+      <span class="welcome">Welcome, {{ user }}</span>
+      <a href="{{ url_for('logout') }}" class="logout-btn">Logout</a>
+    </div>
+  </header>
+
+  <!-- Intro -->
+  <section class="intro-card">
+    <h2>👋 Hello, {{ user }}</h2>
+    <p>Welcome to your HiveLearn Internship Dashboard.<br>
+      Here you can view your assigned tasks, submit work, and track your progress.</p>
+  </section>
+
+  <!-- Assigned Tasks -->
+  <section class="assigned-tasks">
+    <h3>🧾 Assigned Tasks</h3>
+    {% if assigned_tasks %}
+    <div class="task-grid">
+      {% for t in assigned_tasks %}
+      <div class="task-card">
+        <h4>{{ t.title }}</h4>
+        <p>{{ t.desc }}</p>
+        <a href="{{ url_for('submit_task', task_title=t.title) }}" class="btn-submit">Submit Task</a>
+      </div>
+      {% endfor %}
+    </div>
+    {% else %}
+    <p class="no-tasks">No tasks assigned yet. Please check again later.</p>
+    {% endif %}
+  </section>
+
+  <!-- Supervisor Feedback -->
+  <section class="feedback-section">
+    <h3>📋 Supervisor Feedback</h3>
+    {% if feedback %}
+    <table>
+      <tr>
+        <th>Rating</th>
+        <th>Comment</th>
+        <th>Date Assessed</th>
+      </tr>
+      {% for f in feedback %}
+      <tr>
+        <td>{{ f.rating }}</td>
+        <td>{{ f.comment }}</td>
+        <td>{{ f.date }}</td>
+      </tr>
+      {% endfor %}
+    </table>
+    {% else %}
+    <p class="no-feedback">No feedback from your supervisor yet.</p>
+    {% endif %}
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <div class="footer-container">
+      <div class="footer-contact">
+        <h3>Contact Us</h3>
+        <p><strong>Email:</strong> info@kumasihive.com</p>
+        <p><strong>Phone:</strong> +233 (0) 322 496 788 | +233 (0) 249 569 580</p>
+        <p><strong>Address:</strong> Kentinkrono Nsenie, Kumasi, Ghana AK-684-0026</p>
+      </div>
+      <div class="footer-socials">
+        <h3>Follow Us</h3>
+        <div class="social-icons">
+          <a href="#"><i class="fab fa-facebook-f"></i></a>
+          <a href="#"><i class="fab fa-twitter"></i></a>
+          <a href="#"><i class="fab fa-linkedin-in"></i></a>
+          <a href="#"><i class="fab fa-instagram"></i></a>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2025 Kumasi Hive | Designed by <span>Luqman Ali</span></p>
+    </div>
+  </footer>
+</body>
+
+</html>

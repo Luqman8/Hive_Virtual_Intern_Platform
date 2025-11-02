@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Submit Task | HiveLearn</title>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='dashboard.css') }}">
+</head>
+<body>
+  <header class="navbar">
+    <div class="logo-container">
+      <img src="{{ url_for('static', filename='images/Hive Logo.jpeg') }}" alt="Hive Logo" class="logo">
+      <h1 class="brand">HiveLearn</h1>
+    </div>
+    <div class="nav-links">
+      <span class="welcome">Submit Task</span>
+      <a href="{{ url_for('dashboard') }}" class="logout-btn">Back to Dashboard</a>
+    </div>
+  </header>
+
+  <main class="main-content">
+    <section class="form-card">
+      <h2>Submit Task: {{ task_title }}</h2>
+      <form method="POST" enctype="multipart/form-data">
+        <label>Upload File (optional):</label>
+        <input type="file" name="file" accept=".pdf,.docx,.zip,.png,.jpg">
+
+        <label>Add a Comment or Link (optional):</label>
+        <textarea name="comment" placeholder="Write a note or link related to your task..."></textarea>
+
+        <button type="submit" class="btn-submit">Submit</button>
+      </form>
+    </section>
+  </main>
+
+  <!-- Your existing footer -->
+  <footer>
+  <div class="footer-container">
+    <div class="footer-contact">
+      <h3>Contact Us</h3>
+      <p><strong>Email:</strong> info@kumasihive.com</p>
+      <p><strong>Phone:</strong> +233 (0) 322 496 788 | +233 (0) 249 569 580</p>
+      <p><strong>Address:</strong> Kentinkrono Nsenie, Kumasi, Ghana AK-684-0026</p>
+    </div>
+
+    <div class="footer-socials">
+      <h3>Follow Us</h3>
+      <div class="social-icons">
+        <a href="#"><i class="fab fa-facebook-f"></i></a>
+        <a href="#"><i class="fab fa-twitter"></i></a>
+        <a href="#"><i class="fab fa-linkedin-in"></i></a>
+        <a href="#"><i class="fab fa-instagram"></i></a>
+      </div>
+    </div>
+  </div>
+
+  <div class="footer-bottom">
+    <p>© 2025 Kumasi Hive | Designed by <span>Luqman Ali</span></p>
+  </div>
+</footer>
+</body>
+</html>

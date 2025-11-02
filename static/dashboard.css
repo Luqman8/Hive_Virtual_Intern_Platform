@@ -1,0 +1,290 @@
+/* ======== HIVELEARN DASHBOARD ======== */
+body {
+  font-family: 'Montserrat', sans-serif;
+  background-color: #f9f9f9;
+  color: #1f2020;
+  margin: 0;
+  padding: 0;
+}
+
+/* ----- HEADER / NAVBAR ----- */
+.navbar {
+  background-color: #100f0f;
+  color: white;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 15px 50px;
+}
+
+.logo-container {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.logo {
+  width: 45px;
+  height: 45px;
+  border-radius: 50px;
+}
+
+.brand {
+  font-weight: 700;
+  color: #f79520;
+  font-size: 1.4rem;
+}
+
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: 25px;
+}
+
+.logout-btn {
+  background: #f79520;
+  color: white;
+  padding: 8px 16px;
+  border-radius: 8px;
+  text-decoration: none;
+  font-weight: 600;
+  transition: 0.3s;
+}
+
+.logout-btn:hover {
+  background: #d57b12;
+}
+
+.welcome {
+  font-weight: 500;
+}
+
+/* ----- MAIN CONTENT ----- */
+.main-content {
+  max-width: 1000px;
+  margin: 2rem auto;
+  padding: 0 20px;
+}
+
+.intro-card {
+  background: white;
+  padding: 1.5rem;
+  border-left: 6px solid #f79520;
+  border-radius: 12px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+  margin-bottom: 2rem;
+}
+
+.intro-card h2 {
+  margin: 0;
+  color: #1f2020;
+}
+
+.assigned-tasks h3 {
+  color: #100f0f;
+  font-weight: 700;
+  border-bottom: 3px solid #f79520;
+  display: inline-block;
+  margin-bottom: 1rem;
+}
+
+/* ----- TASK CARDS ----- */
+.task-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 20px;
+}
+
+.task-card {
+  background: white;
+  border-radius: 12px;
+  box-shadow: 0 3px 10px rgba(0,0,0,0.08);
+  padding: 1.2rem;
+  border-top: 4px solid #f79520;
+  transition: transform 0.2s;
+}
+
+.task-card:hover {
+  transform: translateY(-5px);
+}
+
+.task-card h4 {
+  margin-top: 0;
+  color: #1f2020;
+  font-weight: 600;
+}
+
+.task-card p {
+  color: #494949;
+  font-size: 0.95rem;
+}
+
+.btn-submit {
+  display: inline-block;
+  margin-top: 10px;
+  background: #1f2020;
+  color: #fff;
+  text-decoration: none;
+  padding: 8px 14px;
+  border-radius: 8px;
+  font-size: 0.9rem;
+  font-weight: 600;
+  transition: 0.3s;
+}
+
+.btn-submit:hover {
+  background: #f79520;
+  color: white;
+}
+
+/* Footer */
+footer {
+  background-color: #1f2020;
+  color: #949494;
+  padding: 40px 0 10px;
+  border-top: 3px solid orange;
+  font-family: "Poppins", sans-serif;
+}
+
+.footer-container {
+  display: flex;
+  justify-content: space-around;
+  flex-wrap: wrap;
+  max-width: 1000px;
+  margin: auto;
+  text-align: left;
+  gap: 40px;
+}
+
+.footer-contact h3,
+.footer-socials h3 {
+  color: #f79520;
+  margin-bottom: 10px;
+}
+
+.footer-contact p {
+  margin: 6px 0;
+  font-size: 14px;
+}
+
+.social-icons a {
+  display: inline-block;
+  color: white;
+  margin: 5px 10px 0 0;
+  font-size: 18px;
+  transition: all 0.3s ease;
+}
+
+.social-icons a:hover {
+  color: orange;
+  transform: translateY(-3px);
+}
+
+.footer-bottom {
+  text-align: center;
+  margin-top: 20px;
+  border-top: 1px solid #ddd;
+  padding-top: 10px;
+  font-size: 13px;
+}
+
+.footer-bottom span {
+  color: orange;
+  font-weight: bold;
+}
+.footer-container p{
+  color: white;
+  font-size: 14px;
+}
+
+/* ====== Task Submission Form ====== */
+.form-card {
+  max-width: 600px;
+  background: #1f2020;
+  color: white;
+  padding: 30px;
+  margin: 60px auto;
+  border-radius: 12px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.4);
+}
+
+.form-card h2 {
+  color: #f79520;
+  text-align: center;
+  margin-bottom: 20px;
+  font-weight: 700;
+}
+
+.form-card label {
+  color: #f79520;
+  font-weight: 500;
+  margin-top: 15px;
+  display: block;
+}
+
+.form-card input[type="file"],
+.form-card textarea {
+  width: 100%;
+  margin-top: 8px;
+  padding: 10px;
+  border: none;
+  border-radius: 8px;
+  background: #333;
+  color: white;
+}
+
+.form-card textarea {
+  height: 120px;
+  resize: vertical;
+}
+
+.form-card .btn-submit {
+  display: block;
+  width: 100%;
+  margin-top: 20px;
+  background: #f79520;
+  border: none;
+  padding: 12px;
+  border-radius: 8px;
+  font-weight: bold;
+  color: white;
+  cursor: pointer;
+  transition: 0.3s ease;
+}
+
+.form-card .btn-submit:hover {
+  background: #d97a10;
+}
+
+.feedback-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 20px;
+}
+
+.feedback-table th, .feedback-table td {
+  border: 1px solid #ddd;
+  padding: 10px;
+  text-align: left;
+}
+
+.feedback-table th {
+  background-color: #f79520;
+  color: #333;
+}
+
+
+/* Responsive footer */
+@media (max-width: 768px) {
+  .footer-container {
+    flex-direction: column;
+    text-align: center;
+  }
+}
+
+/* Animation */
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+

@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Supervisor Dashboard | Kumasi Hive</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='supervisor.css') }}">
+</head>
+<body>
+  <!-- ===== Supervisor Dashboard Header ===== -->
+<header class="hive-header">
+  <nav class="hive-navbar">
+    <!-- Left: Logo + Name -->
+    <div class="hive-logo-container">
+      <img src="{{ url_for('static', filename='images/Hive Logo.jpeg') }}" alt="Hive Logo" class="hive-logo">
+      <h1 class="hive-site-name">HiveLearn</h1>
+    </div>
+
+    <!-- Right: Links + Welcome -->
+    <div class="hive-nav-right">
+      <span class="hive-welcome">Welcome, <strong>{{ user }}</strong></span>
+      <div class="hive-links">
+        <a href="{{ url_for('logout') }}" class="nav-item logout">Logout</a>
+      </div>
+    </div>
+  </nav>
+</header>
+
+
+  <!-- Main Content -->
+  <main>
+    <!-- Interns Section -->
+    <section class="interns-list">
+      <h3>📋 Registered Interns</h3>
+
+      {% if interns %}
+      <table>
+        <thead>
+          <tr>
+            <th>Name</th>
+            <th>Email</th>
+            <th>Track</th>
+            <th>Skills</th>
+            <th>Action</th>
+          </tr>
+        </thead>
+        <tbody>
+        {% for intern in interns %}
+          <tr>
+            <!-- use bracket access to avoid attribute lookup issues -->
+            <td>{{ intern['Name'] }}</td>
+            <td>{{ intern['Email'] }}</td>
+            <td>{{ intern.get('Track', '') }}</td>
+            <td>{{ intern.get('Skills', '') }}</td>
+            <td>
+              <!-- open popup and pass the email into hidden input -->
+              <button class="assign-btn" type="button" onclick="openAssignForm('{{ intern['Email'] }}')">Assign Task</button>
+              <!-- direct view link (optional) -->
+              <a href="{{ url_for('view_intern', email=intern['Email']) }}" class="assign-btn" style="background:#007bff; margin-left:8px;">Access</a>
+            </td>
+            
+
+          </tr>
+        {% endfor %}
+        </tbody>
+      </table>
+      {% else %}
+        <p>No interns registered yet.</p>
+      {% endif %}
+    </section>
+
+    
+
+    <!-- Submissions Section -->
+    <section class="submissions">
+      <h3>📂 Task Submissions</h3>
+      {% if submissions %}
+      <table>
+        <thead>
+          <tr>
+            <th>Intern</th>
+            <th>Task Title</th>
+            <th>Details</th>
+          </tr>
+        </thead>
+        <tbody>
+        {% for s in submissions %}
+          <tr>
+            <td>{{ s['InternEmail'] }}</td>
+            <td>{{ s['TaskTitle'] }}</td>
+            <td>{{ s['TaskDesc'] }}</td>
+          </tr>
+        {% endfor %}
+        </tbody>
+      </table>
+      {% else %}
+        <p>No submissions yet.</p>
+      {% endif %}
+    </section>
+  </main>
+
+  <!-- Assign Task Popup (Kumasi Hive styled) -->
+<div id="assignForm" class="assign-popup-container" style="display: none;">
+  <div class="assign-popup-card">
+    <h3 class="assign-title">Assign Task</h3>
+    <form action="{{ url_for('assign_task') }}" method="POST" class="assign-popup-form">
+      <input type="hidden" id="internEmail" name="internEmail">
+
+      <div class="form-group">
+        <label for="task_title">Task Title</label>
+        <input type="text" id="task_title" name="task_title" placeholder="Enter task title" required>
+      </div>
+
+      <div class="form-group">
+        <label for="task_desc">Description</label>
+        <textarea id="task_desc" name="task_desc" rows="4" placeholder="Describe the task clearly..." required></textarea>
+      </div>
+
+      <div class="btn-group">
+        <button type="submit" class="btn btn-primary">Assign Task</button>
+        <button type="button" class="btn btn-secondary" onclick="closeAssignForm()">Cancel</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+
+  <!-- Footer -->
+  <footer>
+    <div class="footer-container">
+      <div class="footer-contact">
+        <h3>Contact Us</h3>
+        <p><strong>Email:</strong> info@kumasihive.com</p>
+        <p><strong>Phone:</strong> +233 (0) 322 496 788 | +233 (0) 249 569 580</p>
+        <p><strong>Address:</strong> Kentinkrono Nsenie, Kumasi, Ghana AK-684-0026</p>
+      </div>
+
+      <div class="footer-socials">
+        <h3>Follow Us</h3>
+        <div class="social-icons">
+          <a href="#"><i class="fab fa-facebook-f"></i></a>
+          <a href="#"><i class="fab fa-twitter"></i></a>
+          <a href="#"><i class="fab fa-linkedin-in"></i></a>
+          <a href="#"><i class="fab fa-instagram"></i></a>
+        </div>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <p>© 2025 Kumasi Hive | Designed by <span>Luqman Ali</span></p>
+    </div>
+  </footer>
+
+  <!-- JS -->
+  <script>
+    function openAssignForm(email) {
+      // ensure email is escaped when rendered; this value comes from Jinja
+      document.getElementById('internEmail').value = email;
+      document.getElementById('assignForm').style.display = 'flex';
+      // scroll into view on small screens
+      document.getElementById('assignForm').scrollIntoView({behavior: 'smooth'});
+    }
+    function closeAssignForm() {
+      document.getElementById('assignForm').style.display = 'none';
+    }
+  </script>
+</body>
+</html>
